@@ -3,7 +3,11 @@
 Appli de João pour Kizuna_3D : coût de revient d'une impression 3D et catalogue d'objets avec photo, à réimprimer. PWA statique, aucun build.
 
 - `calc.js` : le calcul seul (`KCALC.cost`), testé par `node tests/calc.js`. Poids, temps et travail = toute la plaque ; accessoires = par pièce.
-- `app.js` : 3 écrans (Calculer, Mes objets, Réglages). Réglages et brouillon dans localStorage (`kizuna-*`), objets et photos dans IndexedDB `kizuna`. Ne jamais changer ces clés sans migration : c'est le catalogue de João.
+- `stock.js` (`KSTOCK`) : par filament, `open` = grammes sur la bobine ouverte, `shut` = bobines fermées ; absents = pas encore compté, rien n'est retiré. Le stock ne bouge que quand João note une impression (`printSheet`), jamais au calcul ni à l'enregistrement ; « Annuler » le remet.
+- `bambu.js` (`BAMBU`) : lit un .3mf découpé (`Metadata/slice_info.config`) : temps, poids par couleur, image. Un STL ne contient ni poids ni temps.
+- Bambu Handy n'ouvre pas de fichier STL ou 3MF et n'a pas de lien direct officiel : on ouvre la page MakerWorld du modèle (public ou privé), par `intent:` vers l'appli Handy sur Android (`handy()`).
+- Le bonhomme Kizuna (img/oni, stock, objets, imprimer, reglages) vient des images de João. Pas de daruma : il n'aime pas.
+- `app.js` : 4 écrans (Calculer, Mes objets, Stock, Réglages). Réglages et brouillon dans localStorage (`kizuna-*`), objets et photos dans IndexedDB `kizuna`. Ne jamais changer ces clés sans migration : c'est le catalogue de João.
 - Un objet garde le prix et le nom de ses filaments ; son coût est recalculé avec les réglages du jour, chaque impression note le coût d'alors.
 - `retour.js` : même fichier que dans Joao, nocturne et mes-monstres.
 - Style : couleurs et coins coupés du logo, via les variables de `app.css`. Une seule action en or par écran. Texte 14 px minimum.

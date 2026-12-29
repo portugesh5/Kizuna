@@ -7,3 +7,7 @@ a.equal(c.advice,4.5); // 2,908 × 1,5 = 4,36 → 4,50
 near(c.hourly,(9-(c.total-3))/.2);
 a.equal(cost({lines:[{f:'zz',g:'100',p:30}],qty:''},S).parts.mat,3); // filament retiré : ancien prix gardé
 a.equal(cost({lines:[{f:'a',g:''}]},S).unit,0);a.equal(num('1,5'),1.5);a.equal(num('-3'),0);console.log('✓ calcul');
+// stock
+require('../stock.js');const K=KSTOCK;let t=K.take({open:50,shut:3},62);a.deepEqual([t.f.open,t.f.shut,t.opened,t.short],[988,2,1,0]);
+t=K.take({open:50,shut:0},62);a.deepEqual([t.f.open,t.f.shut,t.short],[0,0,12]);t=K.take({open:100,shut:2},100);a.deepEqual([t.f.open,t.f.shut,t.opened],[0,2,0]);
+a.deepEqual(K.needs({qty:'2',lines:[{f:'a',g:'60'},{f:'a',g:'20'},{f:'b',g:'10'}]},3),{a:120,b:15});a.equal(K.counted({}),false);a.equal(K.counted({shut:0}),true);console.log('✓ stock');
