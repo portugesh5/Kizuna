@@ -171,7 +171,11 @@ async function backup(){try{const photos={};for(const o of O){const p=await getP
   else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
   LS.set('sauve',Date.now());LS.set('modifs',0);render();toast('Sauvegarde créée : '+name)}catch(e){toast('Sauvegarde annulée ou refusée')}}
 $('#restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;
-  try{j=JSON.parse(await f.text());if(j.app!=='kizuna'||!Array.isArray(j.objets))throw 0}catch(x){return toast('Ce fichier n’est pas une sauvegarde Kizuna')}
+  try{j=JSON.parse(await f.text());if(j.app!=='kizuna'||!(Array.isArray(j.objets)||Array.isArray(j.stock)))throw 0}catch(x){return toast('Ce fichier n’est pas une sauvegarde Kizuna')}
+  if(Array.isArray(j.stock)){ // un inventaire seul (dicté à Claude) : met à jour les bobines, ne touche ni aux objets, ni aux prix, ni aux couleurs non citées
+    const old=S.fil,L=old.slice();let k=0;for(const x of j.stock){if(!x||!x.n||!x.t)continue;const v={open:num(x.open),shut:Math.floor(num(x.shut))},i=L.findIndex(f=>f.t===x.t&&f.n===x.n);
+      if(i<0)L.push({id:uid(),t:String(x.t),n:String(x.n),c:hex(x.c),p:num(x.p),...(counted(x)?v:{})});else if(counted(x))L[i]={...L[i],...v};k++}
+    S.fil=L;saveS();go('stock');return toast(k+' filaments chargés','Annuler',()=>{S.fil=old;saveS();stock()})}
   const empty=!O.length&&!S.fil.some(counted);let n=0;try{for(const o of j.objets){if(!o||!o.id||!Array.isArray(o.lines)||!Array.isArray(o.prints))continue;const mine=O.find(x=>x.id===o.id);if(mine&&mine.u>=o.u)continue; // la plus récente gagne
       const z=Object.assign(blank(),o,{id:String(o.id),name:String(o.name||'Sans nom'),link:String(o.link||''),notes:String(o.notes||''),file:String(o.file||''),prints:o.prints.map(p=>({d:num(p.d),n:num(p.n),c:num(p.c)}))});await putObj(z,img((j.photos||{})[o.id]));O=O.filter(x=>x.id!==z.id).concat(z);n++}}catch(x){return oops(x)}
   const r=j.reglages||{},fl=Array.isArray(r.fil)?r.fil.filter(x=>x&&x.id):[];

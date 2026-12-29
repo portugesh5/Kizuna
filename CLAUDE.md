@@ -4,6 +4,7 @@ Appli de João pour Kizuna_3D : coût de revient d'une impression 3D et catalogu
 
 - `calc.js` : le calcul seul (`KCALC.cost`), testé par `node tests/calc.js`. Poids, temps et travail = toute la plaque ; accessoires = par pièce.
 - `stock.js` (`KSTOCK`) : par filament, `open` = grammes sur la bobine ouverte, `shut` = bobines fermées ; absents = pas encore compté, rien n'est retiré. Le stock ne bouge que quand João note une impression (`printSheet`), jamais au calcul ni à l'enregistrement ; « Annuler » le remet.
+- Inventaire dicté par João : un fichier `{app:'kizuna',stock:[{t,n,c,p,open,shut}]}` envoyé dans la discussion (JAMAIS dans ce dépôt), chargé par Réglages › Restaurer. Retrouve chaque filament par matière + couleur, garde ses prix.
 - `bambu.js` (`BAMBU`) : lit un .3mf découpé (`Metadata/slice_info.config`) : temps, poids par couleur, image. Un STL ne contient ni poids ni temps.
 - Bambu Handy n'ouvre pas de fichier STL ou 3MF et n'a pas de lien direct officiel : on ouvre la page MakerWorld du modèle (public ou privé), par `intent:` vers l'appli Handy sur Android (`handy()`).
 - Le bonhomme Kizuna (img/oni, stock, objets, imprimer, reglages) vient des images de João. Pas de daruma : il n'aime pas.
